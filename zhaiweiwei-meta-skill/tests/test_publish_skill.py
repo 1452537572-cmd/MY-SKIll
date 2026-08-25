@@ -40,8 +40,8 @@ class FakeRunner:
 class PublishSkillTest(unittest.TestCase):
     def test_origin_parser_supports_https_and_ssh(self) -> None:
         self.assertEqual(
-            PUBLISH.parse_origin("https://github.com/zhaiweiwei/zhaiweiwei-demo.git"),
-            ("zhaiweiwei", "zhaiweiwei-demo"),
+            PUBLISH.parse_origin("https://github.com/1452537572-cmd/MY-SKIll.git"),
+            ("1452537572-cmd", "MY-SKIll"),
         )
         self.assertEqual(
             PUBLISH.parse_origin("git@github.com:zhaiweiwei/zhaiweiwei-demo.git"),

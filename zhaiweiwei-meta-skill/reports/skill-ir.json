@@ -29,7 +29,7 @@
       "max_preferred_hyphen_parts": 3,
       "copyright": "Copyright (c) zhaiweiwei",
       "x": "",
-      "github": "https://github.com/zhaiweiwei/"
+      "github": "https://github.com/1452537572-cmd/MY-SKIll"
     }
   },
   "triggers": {
@@ -63,7 +63,7 @@
       "Do not turn one-off summaries, translations, explanations, or brainstorming into skills.",
       "Match the user's action: create/refactor/package requests may edit; audit/evaluate/diagnose-only requests remain read-only; publish only when explicitly requested.",
       "Default to concise Chinese-first `zhaiweiwei-` names with no more than three preferred hyphen parts.",
-      "Default to `Copyright (c) zhaiweiwei` and GitHub `https://github.com/zhaiweiwei/` unless another owner is requested. Never invent personal websites, social accounts, biographies, or QR assets."
+      "Default to `Copyright (c) zhaiweiwei` and GitHub `https://github.com/1452537572-cmd/MY-SKIll` unless another owner is requested. Never invent personal websites, social accounts, biographies, or QR assets."
     ],
     "compact_workflow": [
       "Decide whether the request deserves a reusable skill; otherwise answer directly and create no package.",
@@ -132,6 +132,7 @@
     "reports": [
       "reports\\creation-handoff.md",
       "reports\\prior-art-research.md",
+      "reports\\release-check-local.json",
       "reports\\skill-ir.json",
       "reports\\trigger-eval.json"
     ]

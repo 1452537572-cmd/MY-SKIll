@@ -23,7 +23,7 @@ Build reusable Zhaiweiwei skill packages, not long prompts.
 - Do not turn one-off summaries, translations, explanations, or brainstorming into skills.
 - Match the user's action: create/refactor/package requests may edit; audit/evaluate/diagnose-only requests remain read-only; publish only when explicitly requested.
 - Default to concise Chinese-first `zhaiweiwei-` names with no more than three preferred hyphen parts.
-- Default to `Copyright (c) zhaiweiwei` and GitHub `https://github.com/zhaiweiwei/` unless another owner is requested. Never invent personal websites, social accounts, biographies, or QR assets.
+- Default to `Copyright (c) zhaiweiwei` and GitHub `https://github.com/1452537572-cmd/MY-SKIll` unless another owner is requested. Never invent personal websites, social accounts, biographies, or QR assets.
 
 ## Modes
 

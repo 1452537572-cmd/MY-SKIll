@@ -47,7 +47,7 @@ python3 scripts/release_check.py . --phase local --run-tests
 
 研究流程可能访问 skills.sh、SkillsMP 和 GitHub。发布流程可能调用 `git`、`gh` 和 `npx`，创建仓库、功能分支、PR 和 Release。所有外部写入必须以用户明确的发布请求为前提。
 
-默认作者配置：`zhaiweiwei`，GitHub <https://github.com/zhaiweiwei/>，Skill 前缀 `zhaiweiwei-`。不会推测或生成个人网站、社交账号、履历、公众号或二维码。
+默认作者配置：`zhaiweiwei`，GitHub <https://github.com/1452537572-cmd/MY-SKIll>，Skill 前缀 `zhaiweiwei-`。不会推测或生成个人网站、社交账号、履历、公众号或二维码。
 
 ## Troubleshooting
 

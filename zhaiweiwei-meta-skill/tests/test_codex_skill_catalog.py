@@ -43,7 +43,7 @@ class CodexSkillCatalogTest(unittest.TestCase):
         )[0]
         for name in numbered_names(public_block):
             self.assertIn(
-                f"https://github.com/zhaiweiwei/{name}",
+                f"https://github.com/1452537572-cmd/{name}",
                 self.readme,
                 f"README lacks public repository link for {name}",
             )

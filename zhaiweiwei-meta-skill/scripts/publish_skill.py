@@ -185,7 +185,7 @@ def profile_block() -> str:
     return f"""{PROFILE_START}
 ## 关于zhaiweiwei
 
-- GitHub: https://github.com/zhaiweiwei/
+- GitHub: https://github.com/1452537572-cmd/MY-SKIll
 
 {PROFILE_END}"""
 
@@ -296,7 +296,7 @@ python3 ~/.agents/skills/{meta['name']}/scripts/validate_skill.py ~/.agents/skil
 MIT
 
 Copyright (c) zhaiweiwei
-GitHub: https://github.com/zhaiweiwei/
+GitHub: https://github.com/1452537572-cmd/MY-SKIll
 """
 
 
