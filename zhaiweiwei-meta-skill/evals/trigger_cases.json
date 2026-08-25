@@ -1,0 +1,31 @@
+{
+  "recommended_threshold": 0.34,
+  "description_required_concepts": ["skill", "source_material", "authoring_action", "zhaiweiwei"],
+  "positive_concepts": {
+    "skill": ["skill", "agent skill", "技能", "能力包"],
+    "source_material": ["workflow", "prompt", "transcript", "docs", "runbook", "notes", "SOP", "工作流", "提示词", "脚本"],
+    "authoring_action": ["create", "refactor", "evaluate", "package", "publish", "migrate", "创建", "整理", "优化", "迁移", "发布"],
+    "zhaiweiwei": ["zhaiweiwei", "翟伟伟"],
+    "eval_release": ["eval", "trigger", "Skill IR", "release gate", "评测", "触发", "边界", "门禁"],
+    "prior_art": ["skills.sh", "SkillsMP", "related skills", "同类 skill", "借鉴", "取长补短"]
+  },
+  "negative_patterns": ["不要做成 skill", "不要创建文件", "只要总结", "只解释", "仅翻译", "brainstorm only", "just explain", "one off", "发布到 PyPI"],
+  "should_trigger": [
+    {"text": "用 zhaiweiwei-meta-skill，把这套工作流做成可复用 Skill。", "family": "cn_workflow_to_skill"},
+    {"text": "把这套 SOP、脚本和提示词整理成团队可复用的 agent skill。", "family": "cn_multi_asset"},
+    {"text": "先研究同类热门 Skill，再创建一个原创的 zhaiweiwei skill。", "family": "cn_prior_art"},
+    {"text": "审计这个 zhaiweiwei skill 的触发边界，只给建议不要改文件。", "family": "cn_audit"},
+    {"text": "把这个 zhaiweiwei skill 通过 PR 和 Release 发布到 GitHub。", "family": "cn_publish"},
+    {"text": "Refactor this workflow into a governed zhaiweiwei agent skill with trigger evals.", "family": "en_refactor"}
+  ],
+  "should_not_trigger": [
+    {"text": "解释一下什么是 agent skill，不要创建文件。", "family": "explain_only"},
+    {"text": "把这篇文章翻译成英文。", "family": "translate_only"},
+    {"text": "帮我总结这份会议记录。", "family": "summary_only"},
+    {"text": "把普通 Python 包发布到 PyPI。", "family": "non_skill_publish"}
+  ],
+  "near_neighbor": [
+    {"text": "帮我看看 README 是否清楚，但不要把它改成 Skill。", "family": "readme_review"},
+    {"text": "先头脑风暴几个插件名字，不要打包。", "family": "brainstorm_only"}
+  ]
+}

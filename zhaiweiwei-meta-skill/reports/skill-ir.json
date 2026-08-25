@@ -1,0 +1,186 @@
+{
+  "schema_version": "2.0.0-zhaiweiwei-lite",
+  "generated_at": "2026-08-25",
+  "package": {
+    "name": "zhaiweiwei-meta-skill",
+    "version": "1.0.0",
+    "owner": "zhaiweiwei",
+    "maturity_tier": "governed",
+    "lifecycle_stage": "library",
+    "upstream_inspiration": "https://github.com/joeseesun/qiaomu-meta-skill; https://github.com/yaojingang/yao-meta-skill",
+    "upstream_sync": {
+      "reviewed_commit": "e15472e1f5dc96f79ea0259bf9fdf67598cea356",
+      "reviewed_at": "2026-07-31",
+      "reviewed_through_commit_date": "2026-07-16",
+      "policy": "semantic adoption; do not mirror upstream wholesale"
+    }
+  },
+  "intent": {
+    "description": "",
+    "job_to_be_done": "",
+    "target_users": [
+      "Zhaiweiwei operator"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "exclusions": [],
+    "zhaiweiwei_defaults": {
+      "skill_name_prefix": "zhaiweiwei-",
+      "max_preferred_hyphen_parts": 3,
+      "copyright": "Copyright (c) zhaiweiwei",
+      "x": "",
+      "github": "https://github.com/zhaiweiwei/"
+    }
+  },
+  "triggers": {
+    "should_trigger": [
+      "用 zhaiweiwei-meta-skill，把这套工作流做成可复用 Skill。",
+      "把这套 SOP、脚本和提示词整理成团队可复用的 agent skill。",
+      "先研究同类热门 Skill，再创建一个原创的 zhaiweiwei skill。",
+      "审计这个 zhaiweiwei skill 的触发边界，只给建议不要改文件。",
+      "把这个 zhaiweiwei skill 通过 PR 和 Release 发布到 GitHub。",
+      "Refactor this workflow into a governed zhaiweiwei agent skill with trigger evals."
+    ],
+    "should_not_trigger": [
+      "解释一下什么是 agent skill，不要创建文件。",
+      "把这篇文章翻译成英文。",
+      "帮我总结这份会议记录。",
+      "把普通 Python 包发布到 PyPI。"
+    ],
+    "near_neighbor": [
+      "帮我看看 README 是否清楚，但不要把它改成 Skill。",
+      "先头脑风暴几个插件名字，不要打包。"
+    ]
+  },
+  "workflow": {
+    "router_rules": [
+      "Route by frontmatter `description` first.",
+      "Once selected, `zhaiweiwei-meta-skill` is the single authoring authority. Do not also invoke a generic `skill-creator` unless the user explicitly requests comparison or this skill is unavailable.",
+      "Built-in prior-art discovery belongs to this skill. Do not install, load, or delegate to a separate discovery skill.",
+      "Built-in GitHub publishing belongs to this skill. Do not require or invoke a separate publisher skill after this package is selected.",
+      "Keep the package root `SKILL.md` to routing and the minimal workflow. Put judgment in `references/`, deterministic behavior in `scripts/`, regression cases in `evals/`, and evidence in `reports/`.",
+      "A package has one discoverable root `SKILL.md`; embedded examples and fixtures use `SKILL.example.md` or `SKILL.fixture.md`.",
+      "Do not turn one-off summaries, translations, explanations, or brainstorming into skills.",
+      "Match the user's action: create/refactor/package requests may edit; audit/evaluate/diagnose-only requests remain read-only; publish only when explicitly requested.",
+      "Default to concise Chinese-first `zhaiweiwei-` names with no more than three preferred hyphen parts.",
+      "Default to `Copyright (c) zhaiweiwei` and GitHub `https://github.com/zhaiweiwei/` unless another owner is requested. Never invent personal websites, social accounts, biographies, or QR assets."
+    ],
+    "compact_workflow": [
+      "Decide whether the request deserves a reusable skill; otherwise answer directly and create no package.",
+      "Capture job, finished output, target users, inputs, exclusions, permissions, standards, existing assets, platforms, and publication intent.",
+      "Pass prior-art discovery or record why it is not applicable or missing evidence.",
+      "Pass the generalization gate for sample-driven core changes.",
+      "Choose the lightest valid mode.",
+      "Write the `description` early; run `evals/trigger_cases.json` before expanding structure.",
+      "Create only earned resources. Never create ceremonial directories or duplicate README/SKILL prose.",
+      "Export `reports/skill-ir.json` for Production+, public, or cross-platform packages.",
+      "Add output evals when correctness, safety, persuasion, or repeatability cannot be shown by trigger tests alone.",
+      "Keep mutations within the requested action boundary and preserve rollback for risky changes.",
+      "Validate package, unit tests, trigger behavior, context budget, secret/trust boundaries, and evidence claims.",
+      "Produce the creation handoff and clearly label missing evidence.",
+      "When publication is requested, read [Self-Contained Skill Publishing](references/publishing.md), then use the bundled publisher for feature branch → validation → PR → merge → release/install verification; never push directly to the default branch."
+    ],
+    "gate_ladder": [
+      "`Scaffold`: valid frontmatter, useful README hook, natural triggers, explicit exclusions.",
+      "`Production`: Scaffold plus interface, trigger eval, output contract, troubleshooting, root isolation, and install verification.",
+      "`Library`: Production plus Skill IR, portability, trust, review cadence, and evidence artifacts.",
+      "`Governed`: Library plus permission/rollback boundary, secret scan, output or integrity-preserving human evidence, and public-claim guard."
+    ],
+    "output_contract": [
+      "working skill directory and trigger-aware root `SKILL.md`",
+      "aligned `agents/interface.yaml`",
+      "human-facing README for shared/public skills",
+      "trigger cases and generated trigger report for Production+",
+      "Skill IR, prior-art report, and creation handoff for Production+",
+      "optional references, scripts, output evals, reports, and manifest when they improve judgment, repeatability, or evidence",
+      "publish artifacts only when publishing was requested"
+    ]
+  },
+  "resources": {
+    "references": [
+      "references\\creation-handoff.md",
+      "references\\eval-playbook.md",
+      "references\\gate-selection.md",
+      "references\\github-readme-playbook.md",
+      "references\\governance.md",
+      "references\\intent-dialogue.md",
+      "references\\non-skill-decision-tree.md",
+      "references\\operating-modes.md",
+      "references\\output-eval-method.md",
+      "references\\prior-art-research.md",
+      "references\\publishing.md",
+      "references\\qa-ladder.md",
+      "references\\resource-boundaries.md",
+      "references\\review-release-gates.md",
+      "references\\skill-archetypes.md",
+      "references\\skill-engineering-method.md",
+      "references\\skill-ir-method.md",
+      "references\\skillops-loop.md"
+    ],
+    "scripts": [
+      "scripts\\export_skill_ir.py",
+      "scripts\\publish_skill.py",
+      "scripts\\release_check.py",
+      "scripts\\research_prior_art.py",
+      "scripts\\search_skillsmp.py",
+      "scripts\\trigger_eval.py",
+      "scripts\\validate_skill.py"
+    ],
+    "evals": [
+      "evals\\trigger_cases.json"
+    ],
+    "reports": [
+      "reports\\creation-handoff.md",
+      "reports\\prior-art-research.md",
+      "reports\\skill-ir.json",
+      "reports\\trigger-eval.json"
+    ]
+  },
+  "portability": {
+    "canonical_format": "agent-skills",
+    "adapter_targets": [
+      "openai",
+      "claude",
+      "generic",
+      "agent-skills-compatible",
+      "vscode",
+      "SKILL.md frontmatter",
+      "README hook and natural trigger examples",
+      "clear exclusions",
+      "zhaiweiwei-meta-skill is the single authoring authority",
+      "prior-art research report or explicit missing evidence",
+      "skills.sh and SkillsMP source-separated discovery or explicit catalog unavailability",
+      "user-facing reference, lesson, rejection, advantage, and evidence handoff",
+      "generalization gate for sample-driven core changes",
+      "agents/interface.yaml",
+      "evals/trigger_cases.json",
+      "scripts/validate_skill.py",
+      "install and README verification",
+      "root-only discoverable SKILL.md entrypoint",
+      "reports/skill-ir.json",
+      "portability notes",
+      "trust boundary",
+      "output contract",
+      "trust report or explicit missing evidence",
+      "rollback boundary",
+      "public claim guard",
+      "blind-review integrity when human evidence is claimed",
+      "local, PR, and published release readiness checked by executable gates",
+      "manifest, Skill IR, trigger report, remote version, and release evidence remain consistent",
+      "bundled publisher forbids direct default-branch push and released-version reuse",
+      "README, MIT LICENSE, bundled Zhaiweiwei profile, PR discussion/check state, Release, discovery and clean install are verified"
+    ],
+    "activation": {},
+    "execution": {},
+    "trust": {},
+    "permissions": {},
+    "degradation": {}
+  },
+  "gates": {},
+  "evidence_boundary": {
+    "generated_reports_are_evidence": true,
+    "planned_work_is_evidence": false,
+    "missing_external_or_human_evidence_label": "missing evidence",
+    "public_claim_policy": "claim only what local validation, install proof, human review, or provider-backed evidence actually supports"
+  }
+}

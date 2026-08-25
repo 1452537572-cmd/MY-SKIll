@@ -1,0 +1,181 @@
+{
+  "ok": true,
+  "threshold": 0.34,
+  "description_concepts": [
+    "authoring_action",
+    "eval_release",
+    "skill",
+    "source_material",
+    "zhaiweiwei"
+  ],
+  "missing_description_concepts": [],
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "false_positive": 0,
+    "false_negative": 0,
+    "pass_rate": 1.0
+  },
+  "failures": [],
+  "results": {
+    "should_trigger": [
+      {
+        "prompt": "用 zhaiweiwei-meta-skill，把这套工作流做成可复用 Skill。",
+        "family": "cn_workflow_to_skill",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.6,
+        "matched_concepts": [
+          "skill",
+          "source_material",
+          "zhaiweiwei"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "把这套 SOP、脚本和提示词整理成团队可复用的 agent skill。",
+        "family": "cn_multi_asset",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.6,
+        "matched_concepts": [
+          "authoring_action",
+          "skill",
+          "source_material"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "先研究同类热门 Skill，再创建一个原创的 zhaiweiwei skill。",
+        "family": "cn_prior_art",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.6,
+        "matched_concepts": [
+          "authoring_action",
+          "skill",
+          "zhaiweiwei"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "审计这个 zhaiweiwei skill 的触发边界，只给建议不要改文件。",
+        "family": "cn_audit",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.6,
+        "matched_concepts": [
+          "eval_release",
+          "skill",
+          "zhaiweiwei"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "把这个 zhaiweiwei skill 通过 PR 和 Release 发布到 GitHub。",
+        "family": "cn_publish",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.6,
+        "matched_concepts": [
+          "authoring_action",
+          "skill",
+          "zhaiweiwei"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "Refactor this workflow into a governed zhaiweiwei agent skill with trigger evals.",
+        "family": "en_refactor",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 1.0,
+        "matched_concepts": [
+          "authoring_action",
+          "eval_release",
+          "skill",
+          "source_material",
+          "zhaiweiwei"
+        ],
+        "negative_pattern": null
+      }
+    ],
+    "should_not_trigger": [
+      {
+        "prompt": "解释一下什么是 agent skill，不要创建文件。",
+        "family": "explain_only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.4,
+        "matched_concepts": [
+          "authoring_action",
+          "skill"
+        ],
+        "negative_pattern": "不要创建文件"
+      },
+      {
+        "prompt": "把这篇文章翻译成英文。",
+        "family": "translate_only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.0,
+        "matched_concepts": [],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "帮我总结这份会议记录。",
+        "family": "summary_only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.0,
+        "matched_concepts": [],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "把普通 Python 包发布到 PyPI。",
+        "family": "non_skill_publish",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.2,
+        "matched_concepts": [
+          "authoring_action"
+        ],
+        "negative_pattern": "发布到 PyPI"
+      }
+    ],
+    "near_neighbor": [
+      {
+        "prompt": "帮我看看 README 是否清楚，但不要把它改成 Skill。",
+        "family": "readme_review",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.2,
+        "matched_concepts": [
+          "skill"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "先头脑风暴几个插件名字，不要打包。",
+        "family": "brainstorm_only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.0,
+        "matched_concepts": [],
+        "negative_pattern": null
+      }
+    ]
+  }
+}
