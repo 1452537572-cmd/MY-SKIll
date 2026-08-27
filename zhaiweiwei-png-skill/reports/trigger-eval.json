@@ -1,0 +1,162 @@
+{
+  "ok": true,
+  "threshold": 0.34,
+  "description_concepts": [
+    "batch_folder",
+    "codex_builtin",
+    "same_dimensions",
+    "transparent_png",
+    "white_background"
+  ],
+  "missing_description_concepts": [],
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "false_positive": 0,
+    "false_negative": 0,
+    "pass_rate": 1.0
+  },
+  "failures": [],
+  "results": {
+    "should_trigger": [
+      {
+        "prompt": "把这个文件夹里的图片全部抠白底，输出透明 PNG，保持原尺寸。",
+        "family": "cn_exact_request",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.8,
+        "matched_concepts": [
+          "batch_folder",
+          "same_dimensions",
+          "transparent_png",
+          "white_background"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "递归处理 product-images，批量去除白色背景，结果保持原始宽高。",
+        "family": "cn_recursive",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.6,
+        "matched_concepts": [
+          "batch_folder",
+          "same_dimensions",
+          "white_background"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "用 Codex 自带模型把整批商品图做成透明底 PNG，别覆盖原图。",
+        "family": "cn_builtin_model",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.4,
+        "matched_concepts": [
+          "batch_folder",
+          "codex_builtin"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "Batch-remove the white background from every image in this folder and preserve each image's original pixel dimensions.",
+        "family": "en_batch",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.6,
+        "matched_concepts": [
+          "batch_folder",
+          "same_dimensions",
+          "white_background"
+        ],
+        "negative_pattern": null
+      }
+    ],
+    "should_not_trigger": [
+      {
+        "prompt": "把这张已附图片换成蓝色背景。",
+        "family": "single_background_replace",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.0,
+        "matched_concepts": [],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "帮我编辑这个 SVG 的路径，让图标变细。",
+        "family": "vector_edit",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.0,
+        "matched_concepts": [],
+        "negative_pattern": "SVG"
+      },
+      {
+        "prompt": "写一个 OpenCV 的确定性二值化脚本，不要用生成式模型。",
+        "family": "deterministic_cv",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.0,
+        "matched_concepts": [],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "给我生成一张透明背景的新猫咪插画。",
+        "family": "new_generation",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.2,
+        "matched_concepts": [
+          "transparent_png"
+        ],
+        "negative_pattern": null
+      }
+    ],
+    "near_neighbor": [
+      {
+        "prompt": "只把这一张照片抠成透明背景。",
+        "family": "single_image_cutout",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.2,
+        "matched_concepts": [
+          "transparent_png"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "批量把 PNG 转成 JPG，图片内容不要改。",
+        "family": "format_conversion",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.2,
+        "matched_concepts": [
+          "batch_folder"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "删除文件夹里所有纯白图片。",
+        "family": "file_deletion",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.2,
+        "matched_concepts": [
+          "batch_folder"
+        ],
+        "negative_pattern": null
+      }
+    ]
+  }
+}

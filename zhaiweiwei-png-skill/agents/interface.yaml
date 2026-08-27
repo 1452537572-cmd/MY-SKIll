@@ -1,0 +1,31 @@
+interface:
+  display_name: "zhaiweiwei-png-skill"
+  short_description: "用 Codex 内置模型批量去白底，输出同尺寸透明 PNG"
+  default_prompt: "使用 $zhaiweiwei-png-skill 递归处理我指定文件夹里的图片。逐张调用 Codex 内置 GPT image_gen 生成真实透明结果；若没有有效 Alpha，则生成独立黑白/灰度 Alpha 蒙版。不要给原图换任何彩色键控背景。运行 apply_alpha_mask.py 时只使用模型的透明度判断，最终 RGB 必须全部来自原图，重点保留麦芒、毛发、枝叶尖端、白字、高光、玻璃和浅色细节，并确保输出像素宽高与原图完全一致。默认不覆盖源文件或已有输出；单张失败时记录原因并继续，最后汇总成功、跳过和失败清单。"
+  examples:
+    - "把这个文件夹里的图片全部抠白底，输出透明 PNG，保持原尺寸。"
+    - "递归处理 product-images，去掉白底，不要覆盖已有结果。"
+    - "整批转透明 PNG；失败的列出来，其他继续。"
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "openai-codex"
+  activation:
+    mode: "manual"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "powershell-or-bash"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    generated_public_claims: "evidence-bound"
+  permissions:
+    network: "none; use Codex built-in image_gen only"
+    file_write: "user-approved output directory and workspace temporary files only"
+    subprocess: "local Python/Pillow/NumPy alpha-mask application and tests only"
+    interactive: "only when the input directory is ambiguous or a hard sample needs review"
+  degradation:
+    openai_codex: "full built-in image edit workflow"
+    generic: "unsupported because built-in image_gen is required"

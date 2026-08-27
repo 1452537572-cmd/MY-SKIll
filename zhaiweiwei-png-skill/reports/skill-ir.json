@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0.0-zhaiweiwei-lite",
+  "generated_at": "2026-08-26",
+  "package": {
+    "name": "zhaiweiwei-png-skill",
+    "version": "1.1.0",
+    "owner": "zhaiweiwei",
+    "maturity_tier": "production",
+    "lifecycle_stage": "local-package",
+    "upstream_inspiration": null,
+    "upstream_sync": {}
+  },
+  "intent": {
+    "description": "批量把文件夹中的商品图、人物图、插画或其他栅格图片去除白色/近白色背景：逐张调用 Codex 内置 GPT image_gen 做语义前景保留并换成主体中不存在的纯色键控背景，再把全部键控区域确定性转换为真实 alpha，输出保持原始像素宽高的透明 PNG。用户说‘批量抠白底’‘用 GPT 抠图’‘把文件夹图片变透明 PNG’‘去白底并保持原尺寸’时使用。不要用于普通换背景、矢量/SVG 编辑、外部 API 流水线或不允许生成式编辑的像素级确定性蒙版任务。",
+    "job_to_be_done": "Batch-remove white or near-white image backgrounds with Codex built-in image editing and deliver same-pixel-dimension transparent PNG files.",
+    "target_users": [
+      "Codex users processing product, portrait, or asset image folders"
+    ],
+    "inputs": [
+      "one user-selected image directory",
+      "optional output directory and overwrite preference"
+    ],
+    "outputs": [
+      "transparent RGBA PNG files preserving source pixel dimensions",
+      "batch success, skip, and failure summary"
+    ],
+    "exclusions": [
+      "background replacement",
+      "single-image general editing",
+      "SVG or vector editing",
+      "external image APIs",
+      "deterministic pixel-mask workflows"
+    ],
+    "zhaiweiwei_defaults": {
+      "copyright": "Copyright (c) zhaiweiwei",
+      "github": "https://github.com/1452537572-cmd/MY-SKIll"
+    }
+  },
+  "triggers": {
+    "should_trigger": [
+      "把这个文件夹里的图片全部抠白底，输出透明 PNG，保持原尺寸。",
+      "递归处理 product-images，批量去除白色背景，结果保持原始宽高。",
+      "用 Codex 自带模型把整批商品图做成透明底 PNG，别覆盖原图。",
+      "Batch-remove the white background from every image in this folder and preserve each image's original pixel dimensions."
+    ],
+    "should_not_trigger": [
+      "把这张已附图片换成蓝色背景。",
+      "帮我编辑这个 SVG 的路径，让图标变细。",
+      "写一个 OpenCV 的确定性二值化脚本，不要用生成式模型。",
+      "给我生成一张透明背景的新猫咪插画。"
+    ],
+    "near_neighbor": [
+      "只把这一张照片抠成透明背景。",
+      "批量把 PNG 转成 JPG，图片内容不要改。",
+      "删除文件夹里所有纯白图片。"
+    ]
+  },
+  "workflow": {
+    "router_rules": [],
+    "compact_workflow": [
+      "只读扫描输入目录。纳入 `.jpg`、`.jpeg`、`.png`、`.webp`、`.bmp`、`.tif`、`.tiff`；排除输出目录、隐藏缓存、已有 `-transparent-png` 目录和临时目录。先固定清单，避免运行中把新输出再次纳入。",
+      "为每个输入计算不冲突的输出路径并创建所需目录。已存在输出默认跳过并记录；只有用户明确要求才覆盖。",
+      "对每张图片读取原始像素宽高。若内置查看工具不能直接读取某格式，可用 Pillow 转成临时 PNG 作为编辑输入；这一步不得改变原始文件。",
+      "对每个本地编辑目标先用 `view_image` 检查，再对该图片单独调用一次内置 GPT `image_gen`。本批任务不得改用外部服务、API key 或自建 SDK 调用。",
+      "默认选择纯品红 `#FF00FF` 作为键控背景，但必须先确认主体本身没有该颜色。若主体含紫红/品红色，在纯绿 `#00FF00`、纯青 `#00FFFF` 中选择主体中不存在且差异最大的颜色，并把同一颜色传给脚本。",
+      "使用以下编辑约束，按图片内容补充必须保留的主体名称、白字、高光、玻璃和浅色细节，但不要创造新内容：",
+      "将模型返回的键控图保存到工作区中的临时位置，再运行：",
+      "验收每张图：最终格式为 PNG、模式为 RGBA、宽高与原图完全一致、至少存在透明像素且主体不是全透明。再用 `view_image` 抽检边缘、白字/高光、玻璃、孔洞和主体完整性。",
+      "单张失败时，最多进行两次针对性 GPT 重试，例如“背景必须是均匀纯品红，不得绘制棋盘格；其他像素和构图保持不变”。仍失败则保留源图、删除不合格临时结果、记录失败原因，并继续处理其余图片。",
+      "完成后报告总数、成功、跳过、失败、输出目录和失败文件列表。不要把“已提交给模型”或“生成了棋盘格”计作成功。"
+    ],
+    "gate_ladder": [],
+    "output_contract": [
+      "文件名稳定且扩展名为 `.png`。",
+      "像素宽高与对应源图完全一致。",
+      "存在真实 alpha 通道和至少一个透明像素。",
+      "主体不是全透明，主体位置、比例和内容没有明显漂移。",
+      "白色主体细节没有因“白底”指令被误删，边缘无明显白边。",
+      "源文件未被修改；失败不会覆盖已有合格输出。"
+    ]
+  },
+  "resources": {
+    "references": [
+      "references\\batch-contract.md"
+    ],
+    "scripts": [
+      "scripts\\chroma_to_alpha.py",
+      "scripts\\normalize_png.py"
+    ],
+    "evals": [
+      "evals\\trigger_cases.json"
+    ],
+    "reports": [
+      "reports\\2026-08-26-gpt-chroma-design.md",
+      "reports\\creation-handoff.md",
+      "reports\\local-verification.md",
+      "reports\\prior-art-research.md",
+      "reports\\provider-regression.md",
+      "reports\\skill-ir.json",
+      "reports\\trigger-eval.json"
+    ]
+  },
+  "portability": {
+    "canonical_format": "agent-skills",
+    "adapter_targets": [
+      "openai",
+      "openai-codex"
+    ],
+    "activation": {},
+    "execution": {},
+    "trust": {},
+    "permissions": {},
+    "degradation": {}
+  },
+  "gates": {},
+  "evidence_boundary": {
+    "generated_reports_are_evidence": true,
+    "planned_work_is_evidence": false,
+    "missing_external_or_human_evidence_label": "missing evidence",
+    "public_claim_policy": "claim only what local validation, install proof, human review, or provider-backed evidence actually supports"
+  }
+}

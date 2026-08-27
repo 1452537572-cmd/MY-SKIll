@@ -1,0 +1,58 @@
+{
+  "name": "zhaiweiwei-png-skill",
+  "version": "1.2.0",
+  "owner": "zhaiweiwei",
+  "updated_at": "2026-08-26",
+  "status": "active",
+  "maturity_tier": "production",
+  "lifecycle_stage": "local-package",
+  "context_budget_tier": "production",
+  "review_cadence": "quarterly",
+  "intent": {
+    "job_to_be_done": "Batch-remove white or near-white image backgrounds with Codex built-in image editing and deliver same-pixel-dimension transparent PNG files.",
+    "target_users": [
+      "Codex users processing product, portrait, or asset image folders"
+    ],
+    "inputs": [
+      "one user-selected image directory",
+      "optional output directory and overwrite preference"
+    ],
+    "outputs": [
+      "transparent RGBA PNG files preserving source pixel dimensions",
+      "batch success, skip, and failure summary"
+    ],
+    "exclusions": [
+      "background replacement",
+      "single-image general editing",
+      "SVG or vector editing",
+      "external image APIs",
+      "user-authored editable mask workflows"
+    ]
+  },
+  "target_platforms": [
+    "openai-codex"
+  ],
+  "runtime": {
+    "image_edit": "Codex built-in GPT image_gen semantic isolation to true alpha or an independent grayscale matte",
+    "local_validation": "Python 3 + Pillow + NumPy mask application that preserves source RGB"
+  },
+  "permissions": {
+    "network": "none",
+    "file_read": "user-selected input directory",
+    "file_write": "user-selected output directory and workspace temporary files",
+    "secrets": "none"
+  },
+  "release_gates": [
+    "root_entrypoint_isolation",
+    "validate_skill",
+    "trigger_eval",
+    "rgba_alpha_validation",
+    "exact_dimension_validation",
+    "non_destructive_output",
+    "provider_output_evidence_missing_until_real_batch"
+  ],
+  "zhaiweiwei_defaults": {
+    "copyright": "Copyright (c) zhaiweiwei",
+    "github": "https://github.com/1452537572-cmd/MY-SKIll"
+  }
+}
